@@ -40,8 +40,11 @@ SPLITS = ("train", "val", "test")
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Prepare the GalaxiesML subsets.")
-    p.add_argument("--overwrite", action="store_true",
-                   help="rebuild the filtered subsets even if they exist")
+    p.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="rebuild the filtered subsets even if they exist",
+    )
     p.add_argument("--config", default=None, help="path to the config directory")
     return p.parse_args()
 
@@ -89,8 +92,10 @@ def audit_raw_files(cfg) -> list[str]:
 
             if "specz_redshift" in f:
                 z = np.asarray(f["specz_redshift"][:], dtype=np.float64)
-                print(f"  redshift   : {z.min():.4f} to {z.max():.4f} "
-                      f"(median {np.median(z):.4f})")
+                print(
+                    f"  redshift   : {z.min():.4f} to {z.max():.4f} "
+                    f"(median {np.median(z):.4f})"
+                )
 
             if "specz_flag_homogeneous" in f:
                 flag = np.asarray(f["specz_flag_homogeneous"][:]).astype(bool)
@@ -188,16 +193,20 @@ def main() -> int:
         print("CANNOT CONTINUE -- raw files are missing:")
         for p in missing:
             print(f"  {p}")
-        print("\nDownload them from https://zenodo.org/records/13878122 and put "
-              f"them in {cfg.path('raw_dir')}")
+        print(
+            "\nDownload them from https://zenodo.org/records/13878122 and put "
+            f"them in {cfg.path('raw_dir')}"
+        )
         print("(Or run tests/test_pipeline_fake.py to exercise the code without data.)")
         print("=" * 74)
         return 2
 
     # -- filter ------------------------------------------------------------
     print("\n" + "=" * 74)
-    print(f"FILTERING TO {zmin} <= z < {zmax}"
-          f"{' AND specz_flag_homogeneous == True' if cfg.dataset['require_homogeneous_flag'] else ''}")
+    print(
+        f"FILTERING TO {zmin} <= z < {zmax}"
+        f"{' AND specz_flag_homogeneous == True' if cfg.dataset['require_homogeneous_flag'] else ''}"
+    )
     print("=" * 74)
 
     summary: dict[str, dict] = {}
@@ -213,7 +222,7 @@ def main() -> int:
             overwrite=args.overwrite,
         )
 
-    # -- verify ------------------------------------------------------------
+    # verify ------------------------------------------------------------
     print("\n" + "=" * 74)
     print("VERIFICATION")
     print("=" * 74)
@@ -253,8 +262,10 @@ def main() -> int:
         for p in problems:
             print(f"  [!] {p}")
     else:
-        print("ALL CHECKS PASSED. Counts, redshifts, splits and magnitudes "
-              "are as expected.")
+        print(
+            "ALL CHECKS PASSED. Counts, redshifts, splits and magnitudes "
+            "are as expected."
+        )
     print(f"Report -> {out}")
     print("Next:  python scripts/02_run_b0.py")
     print("=" * 74)
